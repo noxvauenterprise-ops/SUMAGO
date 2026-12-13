@@ -49,9 +49,9 @@
     .eyebrow { font-size:11px; font-weight:700; letter-spacing:1.6px; text-transform:uppercase; color:#ffe082; margin:0 0 13px; }
     h1 { font:800 clamp(34px, 5vw, 56px)/1.08 "Manrope",sans-serif; max-width:650px; letter-spacing:0; margin:0; }
     .hero-copy { margin:14px 0 0; max-width:510px; font-size:16px; line-height:1.65; color:rgba(255,255,255,.88); }
-    .search-shell { position:relative; z-index:1; margin-top:-62px; }
+    .search-shell { position:relative; z-index:3; margin-top:-62px; }
     .search-panel { background:#fff; box-shadow:var(--shadow); border-radius:10px; padding:17px 20px 20px; }
-    .search-tabs { display:flex; gap:8px; border-bottom:1px solid var(--line); margin-bottom:16px; }
+    .search-tabs { position:sticky; top:76px; z-index:4; display:flex; gap:8px; border-bottom:1px solid var(--line); margin-bottom:16px; background:#fff; }
     .search-tab { padding:9px 14px 12px; border:0; background:transparent; color:var(--muted); font-weight:700; font-size:13px; cursor:pointer; border-bottom:2px solid transparent; margin-bottom:-1px; }
     .search-tab.active { color:var(--red); border-color:var(--red); }
     .search-fields { display:grid; grid-template-columns:1.5fr 1fr 1fr auto; gap:12px; align-items:end; }
@@ -82,10 +82,11 @@
     .product-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
     .product-card { overflow:hidden; background:#fff; border:1px solid #e8ebe6; border-radius:9px; animation:arrive .45s ease both; }
     .product-image { height:190px; position:relative; overflow:hidden; background:#dbe7dc; }
+    .image-open { position:absolute; inset:0; width:100%; height:100%; padding:0; border:0; background:transparent; text-align:left; cursor:pointer; }
     .product-image img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .35s ease; }
     .product-card:hover .product-image img { transform:scale(1.035); }
-    .product-label { position:absolute; left:12px; top:12px; background:rgba(255,255,255,.94); border-radius:5px; padding:6px 9px; color:var(--red-dark); font-size:10px; font-weight:700; }
-    .favorite { position:absolute; right:12px; top:12px; width:34px; height:34px; border:0; border-radius:50%; display:grid; place-items:center; background:#fff; cursor:pointer; color:#59655d; }
+    .product-label { position:absolute; z-index:1; left:12px; top:12px; background:rgba(255,255,255,.94); border-radius:5px; padding:6px 9px; color:var(--red-dark); font-size:10px; font-weight:700; }
+    .favorite { position:absolute; z-index:2; right:12px; top:12px; width:34px; height:34px; border:0; border-radius:50%; display:grid; place-items:center; background:#fff; cursor:pointer; color:#59655d; }
     .favorite svg { width:17px; height:17px; }
     .favorite.saved { color:#dc644b; }
     .card-body { padding:15px 15px 14px; }
@@ -186,6 +187,7 @@
       .hero-copy { font-size:14px; max-width:360px; }
       .search-shell { margin-top:-51px; }
       .search-panel { padding:13px; }
+      .search-tabs { top:65px; }
       .search-fields { grid-template-columns:1fr 1fr; gap:10px; }
       .field:first-child { grid-column:1/-1; }
       .search-submit { grid-column:1/-1; }
@@ -299,7 +301,7 @@
       favoritesToggle.setAttribute("aria-pressed",String(state.favoriteOnly));
       grid.innerHTML = items.length ? items.map((item,index) => {
         const saved = state.favorites.includes(item.id);
-        return `<article class="product-card" style="animation-delay:${index * 55}ms"><div class="product-image"><img src="${item.image}" alt="${item.alt}" loading="lazy"><span class="product-label">${item.category}</span><button class="favorite ${saved ? "saved" : ""}" type="button" aria-label="${saved ? "Hapus" : "Simpan"} ${item.title} ${saved ? "dari" : "ke"} favorit" aria-pressed="${saved}" data-favorite="${item.id}">${icon("heart")}</button></div><div class="card-body"><span class="card-kicker">${item.type === "travel" ? "Kursi travel" : "Berangkat bareng"}</span><h3 class="card-title">${item.title}</h3><div class="card-meta"><span>${icon("pin")}${item.location}</span>${item.area ? `<span>Luas ${item.area}</span>` : ""}<span>${icon("clock")}${item.duration}</span><span>${icon("star")}${item.rating}</span></div><div class="card-bottom"><div><span class="price-label">${item.demo ? "Estimasi demo / orang" : "Mulai dari / orang"}</span><strong class="price">${money(item.price)} <small>/ orang</small></strong></div><button class="book-button" type="button" data-book="${item.id}">Pilih tiket</button></div></div></article>`;
+        return `<article class="product-card" style="animation-delay:${index * 55}ms"><div class="product-image"><button class="image-open" type="button" data-book="${item.id}" aria-label="Lihat dan pesan ${item.title}"><img src="${item.image}" alt="${item.alt}" loading="lazy"><span class="product-label">${item.category}</span></button><button class="favorite ${saved ? "saved" : ""}" type="button" aria-label="${saved ? "Hapus" : "Simpan"} ${item.title} ${saved ? "dari" : "ke"} favorit" aria-pressed="${saved}" data-favorite="${item.id}">${icon("heart")}</button></div><div class="card-body"><span class="card-kicker">${item.type === "travel" ? "Kursi travel" : "Berangkat bareng"}</span><h3 class="card-title">${item.title}</h3><div class="card-meta"><span>${icon("pin")}${item.location}</span>${item.area ? `<span>Luas ${item.area}</span>` : ""}<span>${icon("clock")}${item.duration}</span><span>${icon("star")}${item.rating}</span></div><div class="card-bottom"><div><span class="price-label">${item.demo ? "Estimasi demo / orang" : "Mulai dari / orang"}</span><strong class="price">${money(item.price)} <small>/ orang</small></strong></div><button class="book-button" type="button" data-book="${item.id}">Pilih tiket</button></div></div></article>`;
       }).join("") : `<div class="empty-state"><h3>${state.favoriteOnly ? "Belum ada perjalanan favorit" : "Belum ada perjalanan yang cocok"}</h3><p>${state.favoriteOnly ? "Simpan perjalanan dengan menekan ikon hati." : "Coba kata kunci atau destinasi lainnya."}</p></div>`;
       document.querySelectorAll("[data-book]").forEach(button => button.addEventListener("click", () => openBooking(button.dataset.book)));
       document.querySelectorAll("[data-favorite]").forEach(button => button.addEventListener("click", () => {
