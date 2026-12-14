@@ -43,7 +43,10 @@
     .support-button { border:1px solid var(--line); background:#fff; border-radius:8px; padding:11px 15px; font-weight:700; font-size:13px; display:flex; gap:8px; align-items:center; cursor:pointer; }
     .support-button:hover { border-color:#e6b5b4; background:#fff7f6; }
     .support-button svg { width:17px; height:17px; color:var(--red); }
-    .hero { min-height:365px; color:#fff; position:relative; overflow:hidden; background-image:url("image/palembang.jpg"); background-position:center 48%; background-size:cover; display:flex; align-items:center; }
+    .hero { min-height:365px; color:#fff; position:relative; overflow:hidden; background:#26312c; display:flex; align-items:center; }
+    .hero-slideshow { position:absolute; z-index:0; inset:0; }
+    .hero-slide { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 48%; opacity:0; transition:opacity 1s ease-in-out; }
+    .hero-slide.active { opacity:1; }
     .hero::before { content:""; position:absolute; z-index:1; inset:0; background:rgba(20,18,18,.48); }
     .hero-content { position:relative; z-index:2; padding:57px 0 108px; animation:arrive .65s ease both; }
     .eyebrow { font-size:11px; font-weight:700; letter-spacing:1.6px; text-transform:uppercase; color:#ffe082; margin:0 0 13px; }
@@ -54,13 +57,15 @@
     .search-tabs { position:sticky; top:76px; z-index:4; display:flex; gap:8px; border-bottom:1px solid var(--line); margin-bottom:16px; background:#fff; }
     .search-tab { padding:9px 14px 12px; border:0; background:transparent; color:var(--muted); font-weight:700; font-size:13px; cursor:pointer; border-bottom:2px solid transparent; margin-bottom:-1px; }
     .search-tab.active { color:var(--red); border-color:var(--red); }
-    .search-fields { display:grid; grid-template-columns:1.5fr 1fr 1fr auto; gap:12px; align-items:end; }
+    .search-fields { display:grid; grid-template-columns:1.2fr 1.2fr 1fr 1fr auto; gap:12px; align-items:end; }
     .field { min-width:0; }
     .field label { display:block; font-size:11px; font-weight:700; color:#65716a; margin:0 0 7px; }
     .input-wrap { min-height:47px; display:flex; align-items:center; gap:10px; border:1px solid var(--line); border-radius:7px; padding:0 12px; }
     .input-wrap:focus-within { border-color:#d97878; box-shadow:0 0 0 3px rgba(198,40,40,.1); }
     .input-wrap svg { flex:none; width:17px; height:17px; color:#829087; }
     .input-wrap input, .input-wrap select { width:100%; min-width:0; border:0; outline:0; color:var(--ink); background:transparent; font-size:13px; }
+    .input-wrap select { flex:1; width:0; padding-right:12px; appearance:none; cursor:pointer; }
+    .input-wrap:has(select)::after { content:""; width:7px; height:7px; flex:none; margin:-4px 3px 0 0; border-right:1.5px solid #829087; border-bottom:1.5px solid #829087; transform:rotate(45deg); pointer-events:none; }
     .input-wrap input::placeholder { color:#9aa39d; }
     .search-submit, .primary-button { border:0; border-radius:7px; background:var(--red); color:#fff; font-weight:700; cursor:pointer; transition:background .18s, transform .18s; }
     .search-submit { height:47px; padding:0 21px; display:flex; gap:9px; align-items:center; justify-content:center; }
@@ -152,6 +157,10 @@
     .ticket-details { display:grid; grid-template-columns:1fr 1fr; gap:13px; padding:14px 15px; }
     .ticket-details small { color:#859087; font-size:10px; display:block; margin-bottom:4px; }
     .ticket-details strong { font-size:12px; }
+    .ticket-actions { display:flex; justify-content:flex-end; padding:0 15px 14px; border-top:1px solid var(--line); }
+    .ticket-cancel { border:1px solid #e7b5b4; border-radius:6px; padding:8px 11px; background:#fff; color:var(--red-dark); font-size:11px; font-weight:700; cursor:pointer; }
+    .ticket-cancel:hover { background:var(--red-soft); }
+    .ticket-cancelled { padding:8px 0; color:var(--muted); font-size:11px; }
     .faq-list { display:grid; gap:8px; }
     .faq-item { border:1px solid var(--line); border-radius:7px; overflow:hidden; }
     .faq-question { width:100%; padding:13px; display:flex; justify-content:space-between; text-align:left; border:0; background:#fff; font-weight:700; font-size:12px; cursor:pointer; }
@@ -166,7 +175,7 @@
     .toast.show { transform:translate(-50%,0); opacity:1; }
     @keyframes arrive { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
     @media (max-width:850px) {
-      .search-fields { grid-template-columns:1.2fr 1fr 1fr; }
+      .search-fields { grid-template-columns:1fr 1fr; }
       .search-submit { grid-column:1/-1; }
       .product-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
       .nav-links { gap:18px; }
@@ -181,15 +190,15 @@
       .nav-links a { font-size:11px; }
       .support-button { padding:9px; font-size:0; gap:0; }
       .support-button svg { width:18px; height:18px; }
-      .hero { min-height:330px; background-position:56% center; }
+      .hero { min-height:330px; }
+      .hero-slide { object-position:56% center; }
       .hero-content { padding:46px 0 90px; }
       h1 { max-width:430px; font-size:38px; }
       .hero-copy { font-size:14px; max-width:360px; }
       .search-shell { margin-top:-51px; }
       .search-panel { padding:13px; }
       .search-tabs { top:65px; }
-      .search-fields { grid-template-columns:1fr 1fr; gap:10px; }
-      .field:first-child { grid-column:1/-1; }
+      .search-fields { grid-template-columns:1fr; gap:10px; }
       .search-submit { grid-column:1/-1; }
       .content { padding:37px 0 54px; }
       .section-heading { align-items:start; flex-direction:column; gap:12px; }
@@ -217,6 +226,13 @@
   </header>
   <main id="home">
     <section class="hero" aria-label="Jelajah perjalanan">
+      <div class="hero-slideshow" aria-hidden="true">
+        <img class="hero-slide active" src="image/palembang.jpg" alt="">
+        <img class="hero-slide" src="image/Background%202.jpg" alt="">
+        <img class="hero-slide" src="image/Background%203.jpg" alt="">
+        <img class="hero-slide" src="image/Background%204.jpg" alt="">
+        <img class="hero-slide" src="image/background.jpeg" alt="">
+      </div>
       <div class="wrap hero-content">
         <p class="eyebrow">Travel &amp; tour Sumatera Selatan</p>
         <h1>Jelajahi Sumatera Selatan.</h1>
@@ -231,7 +247,8 @@
           <button type="button" class="search-tab" data-mode="tour" role="tab" aria-selected="false">Tour</button>
         </div>
         <div class="search-fields">
-          <div class="field"><label for="destination">Mau ke mana?</label><div class="input-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><input id="destination" type="search" placeholder="Kota, destinasi, atau aktivitas" autocomplete="off"></div></div>
+          <div class="field"><label for="departure-city">Keberangkatan</label><div class="input-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><select id="departure-city"><option value="">Pilih kota asal</option><option>Lubuklinggau</option><option>Pagar Alam</option><option>Palembang</option><option>Prabumulih</option></select></div></div>
+          <div class="field"><label for="arrival-city">Tujuan</label><div class="input-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><select id="arrival-city"><option value="">Pilih kota tujuan</option><option>Lubuklinggau</option><option>Pagar Alam</option><option>Palembang</option><option>Prabumulih</option></select></div></div>
           <div class="field"><label for="travel-date">Tanggal berangkat</label><div class="input-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><input id="travel-date" type="date"></div></div>
           <div class="field"><label for="travelers">Jumlah peserta</label><div class="input-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 8v6m3-3h-6"/></svg><select id="travelers" aria-label="Jumlah peserta"></select></div></div>
           <button class="search-submit" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>Cari perjalanan</button>
@@ -254,18 +271,25 @@
     const SUPPORT_WHATSAPP = "6281273060626";
     const SUPPORT_WHATSAPP_DISPLAY = "+62 812-7306-0626";
     const products = [
-      { id:"lubuklinggau-tour", type:"tour", category:"Paket tur kota", title:"Jelajah Kota Lubuklinggau", location:"Kota Lubuklinggau, Sumatera Selatan", area:"367,73 km²", duration:"1 hari", rating:"4.8", price:250000, travelFee:75000, image:"image/lubuklinggau.jpg", alt:"Air terjun di kawasan Lubuklinggau", demo:true },
-      { id:"pagaralam-tour", type:"tour", category:"Paket tur kota", title:"Jelajah Kota Pagar Alam", location:"Kota Pagar Alam, Sumatera Selatan", area:"625,91 km²", duration:"1 hari", rating:"4.9", price:350000, travelFee:100000, image:"image/pagaralam.jpg", alt:"Kebun teh dan latar pegunungan Pagar Alam", demo:true },
-      { id:"palembang-tour", type:"tour", category:"Paket tur kota", title:"Jelajah Kota Palembang", location:"Kota Palembang, Sumatera Selatan", area:"352,52 km²", duration:"1 hari", rating:"4.9", price:300000, travelFee:50000, image:"image/palembang.jpg", alt:"Jembatan Ampera di atas Sungai Musi", demo:true },
-      { id:"prabumulih-tour", type:"tour", category:"Paket tur kota", title:"Jelajah Kota Prabumulih", location:"Kota Prabumulih, Sumatera Selatan", area:"447,31 km²", duration:"1 hari", rating:"4.7", price:225000, travelFee:65000, image:"image/prabumulih.jpg", alt:"Pemandangan danau dan perbukitan di Sumatera Selatan", demo:true },
-      { id:"palembang-prabumulih", type:"travel", category:"Travel antarkota", title:"Palembang → Prabumulih", location:"Palembang ke Prabumulih, Sumatera Selatan", duration:"Estimasi 2 jam 30 menit", rating:"4.8", price:120000, image:"image/prabumulih.jpg", alt:"Pemandangan perjalanan menuju Prabumulih", demo:true },
-      { id:"palembang-lubuklinggau", type:"travel", category:"Travel antarkota", title:"Palembang → Lubuklinggau", location:"Palembang ke Lubuklinggau, Sumatera Selatan", duration:"Estimasi 5 jam", rating:"4.7", price:225000, image:"image/lubuklinggau.jpg", alt:"Air terjun di kawasan Lubuklinggau", demo:true },
-      { id:"palembang-pagaralam", type:"travel", category:"Travel antarkota", title:"Palembang → Pagar Alam", location:"Palembang ke Pagar Alam, Sumatera Selatan", duration:"Estimasi 6 jam", rating:"4.8", price:250000, image:"image/pagaralam.jpg", alt:"Kebun teh dan latar pegunungan Pagar Alam", demo:true },
-      { id:"prabumulih-palembang", type:"travel", category:"Travel antarkota", title:"Prabumulih → Palembang", location:"Prabumulih ke Palembang, Sumatera Selatan", duration:"Estimasi 2 jam 30 menit", rating:"4.8", price:120000, image:"image/palembang.jpg", alt:"Jembatan Ampera di atas Sungai Musi", demo:true },
-      { id:"lubuklinggau-palembang", type:"travel", category:"Travel antarkota", title:"Lubuklinggau → Palembang", location:"Lubuklinggau ke Palembang, Sumatera Selatan", duration:"Estimasi 5 jam", rating:"4.7", price:225000, image:"image/palembang.jpg", alt:"Jembatan Ampera di atas Sungai Musi", demo:true },
-      { id:"pagaralam-palembang", type:"travel", category:"Travel antarkota", title:"Pagar Alam → Palembang", location:"Pagar Alam ke Palembang, Sumatera Selatan", duration:"Estimasi 6 jam", rating:"4.8", price:250000, image:"image/palembang.jpg", alt:"Jembatan Ampera di atas Sungai Musi", demo:true }
+      { id:"lubuklinggau-tour", type:"tour", city:"Lubuklinggau", category:"Paket tur kota", title:"Jelajah Kota Lubuklinggau", location:"Kota Lubuklinggau, Sumatera Selatan", area:"367,73 km²", duration:"1 hari", rating:"4.8", price:250000, travelFee:75000, image:"image/lubuklinggau.jpg", alt:"Air terjun di kawasan Lubuklinggau", demo:true },
+      { id:"pagaralam-tour", type:"tour", city:"Pagar Alam", category:"Paket tur kota", title:"Jelajah Kota Pagar Alam", location:"Kota Pagar Alam, Sumatera Selatan", area:"625,91 km²", duration:"1 hari", rating:"4.9", price:350000, travelFee:100000, image:"image/pagaralam.jpg", alt:"Kebun teh dan latar pegunungan Pagar Alam", demo:true },
+      { id:"palembang-tour", type:"tour", city:"Palembang", category:"Paket tur kota", title:"Jelajah Kota Palembang", location:"Kota Palembang, Sumatera Selatan", area:"352,52 km²", duration:"1 hari", rating:"4.9", price:300000, travelFee:50000, image:"image/palembang.jpg", alt:"Jembatan Ampera di atas Sungai Musi", demo:true },
+      { id:"prabumulih-tour", type:"tour", city:"Prabumulih", category:"Paket tur kota", title:"Jelajah Kota Prabumulih", location:"Kota Prabumulih, Sumatera Selatan", area:"447,31 km²", duration:"1 hari", rating:"4.7", price:225000, travelFee:65000, image:"image/prabumulih.jpg", alt:"Pemandangan danau dan perbukitan di Sumatera Selatan", demo:true },
+      { id:"palembang-prabumulih", type:"travel", from:"Palembang", to:"Prabumulih", category:"Travel antarkota", title:"Palembang → Prabumulih", location:"Palembang ke Prabumulih, Sumatera Selatan", duration:"Estimasi 2 jam 30 menit", rating:"4.8", price:120000, image:"image/prabumulih.jpg", alt:"Pemandangan perjalanan menuju Prabumulih", demo:true },
+      { id:"prabumulih-palembang", type:"travel", from:"Prabumulih", to:"Palembang", category:"Travel antarkota", title:"Prabumulih → Palembang", location:"Prabumulih ke Palembang, Sumatera Selatan", duration:"Estimasi 2 jam 30 menit", rating:"4.8", price:120000, image:"image/palembang.jpg", alt:"Jembatan Ampera di atas Sungai Musi", demo:true },
+      { id:"palembang-lubuklinggau", type:"travel", from:"Palembang", to:"Lubuklinggau", category:"Travel antarkota", title:"Palembang → Lubuklinggau", location:"Palembang ke Lubuklinggau, Sumatera Selatan", duration:"Estimasi 5 jam", rating:"4.7", price:225000, image:"image/lubuklinggau.jpg", alt:"Air terjun di kawasan Lubuklinggau", demo:true },
+      { id:"lubuklinggau-palembang", type:"travel", from:"Lubuklinggau", to:"Palembang", category:"Travel antarkota", title:"Lubuklinggau → Palembang", location:"Lubuklinggau ke Palembang, Sumatera Selatan", duration:"Estimasi 5 jam", rating:"4.7", price:225000, image:"image/palembang.jpg", alt:"Jembatan Ampera di atas Sungai Musi", demo:true },
+      { id:"palembang-pagaralam", type:"travel", from:"Palembang", to:"Pagar Alam", category:"Travel antarkota", title:"Palembang → Pagar Alam", location:"Palembang ke Pagar Alam, Sumatera Selatan", duration:"Estimasi 6 jam", rating:"4.8", price:250000, image:"image/pagaralam.jpg", alt:"Kebun teh dan latar pegunungan Pagar Alam", demo:true },
+      { id:"pagaralam-palembang", type:"travel", from:"Pagar Alam", to:"Palembang", category:"Travel antarkota", title:"Pagar Alam → Palembang", location:"Pagar Alam ke Palembang, Sumatera Selatan", duration:"Estimasi 6 jam", rating:"4.8", price:250000, image:"image/palembang.jpg", alt:"Jembatan Ampera di atas Sungai Musi", demo:true },
+      { id:"lubuklinggau-prabumulih", type:"travel", from:"Lubuklinggau", to:"Prabumulih", category:"Travel antarkota", title:"Lubuklinggau → Prabumulih", location:"Lubuklinggau ke Prabumulih, Sumatera Selatan", duration:"Estimasi 4 jam", rating:"4.7", price:180000, image:"image/prabumulih.jpg", alt:"Pemandangan perjalanan menuju Prabumulih", demo:true },
+      { id:"prabumulih-lubuklinggau", type:"travel", from:"Prabumulih", to:"Lubuklinggau", category:"Travel antarkota", title:"Prabumulih → Lubuklinggau", location:"Prabumulih ke Lubuklinggau, Sumatera Selatan", duration:"Estimasi 4 jam", rating:"4.7", price:180000, image:"image/lubuklinggau.jpg", alt:"Air terjun di kawasan Lubuklinggau", demo:true },
+      { id:"lubuklinggau-pagaralam", type:"travel", from:"Lubuklinggau", to:"Pagar Alam", category:"Travel antarkota", title:"Lubuklinggau → Pagar Alam", location:"Lubuklinggau ke Pagar Alam, Sumatera Selatan", duration:"Estimasi 3 jam 30 menit", rating:"4.7", price:150000, image:"image/pagaralam.jpg", alt:"Kebun teh dan latar pegunungan Pagar Alam", demo:true },
+      { id:"pagaralam-lubuklinggau", type:"travel", from:"Pagar Alam", to:"Lubuklinggau", category:"Travel antarkota", title:"Pagar Alam → Lubuklinggau", location:"Pagar Alam ke Lubuklinggau, Sumatera Selatan", duration:"Estimasi 3 jam 30 menit", rating:"4.7", price:150000, image:"image/lubuklinggau.jpg", alt:"Air terjun di kawasan Lubuklinggau", demo:true },
+      { id:"pagaralam-prabumulih", type:"travel", from:"Pagar Alam", to:"Prabumulih", category:"Travel antarkota", title:"Pagar Alam → Prabumulih", location:"Pagar Alam ke Prabumulih, Sumatera Selatan", duration:"Estimasi 3 jam 30 menit", rating:"4.7", price:160000, image:"image/prabumulih.jpg", alt:"Pemandangan perjalanan menuju Prabumulih", demo:true },
+      { id:"prabumulih-pagaralam", type:"travel", from:"Prabumulih", to:"Pagar Alam", category:"Travel antarkota", title:"Prabumulih → Pagar Alam", location:"Prabumulih ke Pagar Alam, Sumatera Selatan", duration:"Estimasi 3 jam 30 menit", rating:"4.7", price:160000, image:"image/pagaralam.jpg", alt:"Kebun teh dan latar pegunungan Pagar Alam", demo:true }
     ];
     const vehicleOptions = ["Jetbus 5 Double Decker", "Jetbus 5 UHD", "Jetbus 5 SHD", "Hiace", "Alphard", "Pajero", "Fortuner", "Innova"];
+    const travelVehicleOptions = ["Jetbus 5 Double Decker", "Jetbus 5 UHD", "Jetbus 5 SHD", "Hiace"];
     const groupNames = ["", "SOLO", "DUO", "TIGA", "EMPAT", "LIMA", "ENAM", "TUJUH", "DELAPAN", "SEMBILAN", "SEPULUH"];
     const readStoredList = key => {
       try {
@@ -275,7 +299,7 @@
         return [];
       }
     };
-    const state = { mode:"all", destination:"", chip:"", travelers:1, date:"", selected:null, selectedGuests:1, selectedVehicle:"", includeTravel:false, sort:"popular", favoriteOnly:false, favorites:readStoredList("suma-favorites") };
+    const state = { mode:"all", departure:"", arrival:"", travelers:1, date:"", selected:null, selectedGuests:1, selectedVehicle:"", includeTravel:false, sort:"popular", favoriteOnly:false, favorites:readStoredList("suma-favorites") };
     const grid = document.querySelector("#product-grid");
     const modalBackdrop = document.querySelector("#modal-backdrop");
     const modalContent = document.querySelector("#modal-content");
@@ -285,9 +309,13 @@
     const groupLabel = count => `SUMA-${groupNames[count] || count}`;
     const safeText = value => String(value).replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
     const icon = name => name === "pin" ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>' : name === "clock" ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>' : name === "heart" ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg>';
+    const matchesRoute = item => {
+      if (!state.departure && !state.arrival) return true;
+      if (item.type === "tour") return !state.departure && (!state.arrival || item.city === state.arrival);
+      return (!state.departure || item.from === state.departure) && (!state.arrival || item.to === state.arrival);
+    };
     const trips = () => {
-      const query = state.destination.trim().toLocaleLowerCase("id-ID");
-      let items = products.filter(item => (state.mode === "all" || item.type === state.mode) && (!query || `${item.title} ${item.location} ${item.category}`.toLocaleLowerCase("id-ID").includes(query)) && (!state.chip || item.location.toLocaleLowerCase("id-ID").includes(state.chip.toLocaleLowerCase("id-ID"))) && (!state.favoriteOnly || state.favorites.includes(item.id)));
+      let items = products.filter(item => (state.mode === "all" || item.type === state.mode) && matchesRoute(item) && (!state.favoriteOnly || state.favorites.includes(item.id)));
       if (state.sort === "low") items = [...items].sort((a,b) => a.price - b.price);
       if (state.sort === "high") items = [...items].sort((a,b) => b.price - a.price);
       return items;
@@ -295,13 +323,14 @@
     function renderTrips() {
       const items = trips();
       document.querySelector("#result-count").textContent = `${items.length} pilihan`;
-      document.querySelector("#results-title").textContent = state.favoriteOnly ? "Perjalanan favorit" : state.destination ? `Hasil untuk “${state.destination}”` : state.mode === "travel" ? "Tiket travel antarkota" : state.mode === "tour" ? "Paket tour pilihan" : "Perjalanan pilihan";
+      const routeDescription = state.departure && state.arrival ? `${state.departure} → ${state.arrival}` : state.departure ? `Dari ${state.departure}` : state.arrival ? `Ke ${state.arrival}` : "";
+      document.querySelector("#results-title").textContent = state.favoriteOnly ? "Perjalanan favorit" : routeDescription ? `Hasil: ${routeDescription}` : state.mode === "travel" ? "Tiket travel antarkota" : state.mode === "tour" ? "Paket tour pilihan" : "Perjalanan pilihan";
       const favoritesToggle = document.querySelector("#favorites-toggle");
       favoritesToggle.classList.toggle("active",state.favoriteOnly);
       favoritesToggle.setAttribute("aria-pressed",String(state.favoriteOnly));
       grid.innerHTML = items.length ? items.map((item,index) => {
         const saved = state.favorites.includes(item.id);
-        return `<article class="product-card" style="animation-delay:${index * 55}ms"><div class="product-image"><button class="image-open" type="button" data-book="${item.id}" aria-label="Lihat dan pesan ${item.title}"><img src="${item.image}" alt="${item.alt}" loading="lazy"><span class="product-label">${item.category}</span></button><button class="favorite ${saved ? "saved" : ""}" type="button" aria-label="${saved ? "Hapus" : "Simpan"} ${item.title} ${saved ? "dari" : "ke"} favorit" aria-pressed="${saved}" data-favorite="${item.id}">${icon("heart")}</button></div><div class="card-body"><span class="card-kicker">${item.type === "travel" ? "Kursi travel" : "Berangkat bareng"}</span><h3 class="card-title">${item.title}</h3><div class="card-meta"><span>${icon("pin")}${item.location}</span>${item.area ? `<span>Luas ${item.area}</span>` : ""}<span>${icon("clock")}${item.duration}</span><span>${icon("star")}${item.rating}</span></div><div class="card-bottom"><div><span class="price-label">${item.demo ? "Estimasi demo / orang" : "Mulai dari / orang"}</span><strong class="price">${money(item.price)} <small>/ orang</small></strong></div><button class="book-button" type="button" data-book="${item.id}">Pilih tiket</button></div></div></article>`;
+        return `<article class="product-card" style="animation-delay:${index * 55}ms"><div class="product-image"><button class="image-open" type="button" data-book="${item.id}" aria-label="Lihat dan pesan ${item.title}"><img src="${item.image}" alt="${item.alt}" loading="lazy"><span class="product-label">${item.category}</span></button><button class="favorite ${saved ? "saved" : ""}" type="button" aria-label="${saved ? "Hapus" : "Simpan"} ${item.title} ${saved ? "dari" : "ke"} favorit" aria-pressed="${saved}" data-favorite="${item.id}">${icon("heart")}</button></div><div class="card-body"><span class="card-kicker">${item.type === "travel" ? "Kursi travel" : "Jelajah bareng"}</span><h3 class="card-title">${item.title}</h3><div class="card-meta"><span>${icon("pin")}${item.location}</span>${item.area ? `<span>Luas ${item.area}</span>` : ""}<span>${icon("clock")}${item.duration}</span><span>${icon("star")}${item.rating}</span></div><div class="card-bottom"><div><span class="price-label">${item.demo ? "Estimasi demo / orang" : "Mulai dari / orang"}</span><strong class="price">${money(item.price)} <small>/ orang</small></strong></div><button class="book-button" type="button" data-book="${item.id}">Pilih tiket</button></div></div></article>`;
       }).join("") : `<div class="empty-state"><h3>${state.favoriteOnly ? "Belum ada perjalanan favorit" : "Belum ada perjalanan yang cocok"}</h3><p>${state.favoriteOnly ? "Simpan perjalanan dengan menekan ikon hati." : "Coba kata kunci atau destinasi lainnya."}</p></div>`;
       document.querySelectorAll("[data-book]").forEach(button => button.addEventListener("click", () => openBooking(button.dataset.book)));
       document.querySelectorAll("[data-favorite]").forEach(button => button.addEventListener("click", () => {
@@ -315,8 +344,8 @@
     }
     function renderChips() {
       const options = ["Semua", "Lubuklinggau", "Pagar Alam", "Palembang", "Prabumulih"];
-      document.querySelector("#destination-chips").innerHTML = options.map((option,index) => `<button class="chip ${(index === 0 && !state.chip) || state.chip === option ? "active" : ""}" type="button" data-chip="${index ? option : ""}">${option}</button>`).join("");
-      document.querySelectorAll("[data-chip]").forEach(button => button.addEventListener("click", () => { state.chip = button.dataset.chip; state.destination = ""; document.querySelector("#destination").value = ""; renderChips(); renderTrips(); }));
+      document.querySelector("#destination-chips").innerHTML = options.map((option,index) => `<button class="chip ${(index === 0 && !state.arrival) || state.arrival === option ? "active" : ""}" type="button" data-chip="${index ? option : ""}">${option}</button>`).join("");
+      document.querySelectorAll("[data-chip]").forEach(button => button.addEventListener("click", () => { state.departure = ""; state.arrival = button.dataset.chip; document.querySelector("#departure-city").value = ""; document.querySelector("#arrival-city").value = state.arrival; renderChips(); renderTrips(); }));
     }
     function setGroupOptions() {
       travelerSelect.innerHTML = Array.from({length:20},(_,index) => `<option value="${index+1}">${index+1} orang · ${groupLabel(index+1)}</option>`).join("");
@@ -341,7 +370,7 @@
     function openBooking(id) {
       state.selected = products.find(item => item.id === id);
       state.selectedGuests = state.travelers;
-      state.selectedVehicle = state.selected.type === "travel" ? "" : null;
+      state.selectedVehicle = "";
       state.includeTravel = false;
       renderBooking();
       openModal("Pesan perjalanan", "Lengkapi detail peserta untuk lanjut.", modalContent.innerHTML);
@@ -351,7 +380,8 @@
       const item = state.selected;
       const dateText = state.date ? new Date(`${state.date}T00:00:00`).toLocaleDateString("id-ID", { weekday:"long", day:"numeric", month:"long", year:"numeric" }) : "Pilih tanggal saat konfirmasi";
       const travelOption = item.type === "tour" ? `<label class="travel-addon"><input id="travel-addon" type="checkbox" ${state.includeTravel ? "checked" : ""}><span><strong>Tambah travel pulang-pergi</strong><small>Biaya tambahan dihitung per orang</small></span><b>+${money(item.travelFee)} / orang</b></label>` : "";
-      const vehicleOption = item.type === "travel" ? `<label>Pilih kendaraan<select id="vehicle-type" name="vehicle" required><option value="" disabled ${state.selectedVehicle ? "" : "selected"}>Pilih jenis kendaraan</option>${vehicleOptions.map(vehicle => `<option value="${vehicle}" ${state.selectedVehicle === vehicle ? "selected" : ""}>${vehicle}</option>`).join("")}</select></label>` : "";
+      const availableVehicles = item.type === "travel" ? travelVehicleOptions : vehicleOptions;
+      const vehicleOption = `<label>Pilih kendaraan<select id="vehicle-type" name="vehicle" required><option value="" disabled ${state.selectedVehicle ? "" : "selected"}>Pilih jenis kendaraan</option>${availableVehicles.map(vehicle => `<option value="${vehicle}" ${state.selectedVehicle === vehicle ? "selected" : ""}>${vehicle}</option>`).join("")}</select></label>`;
       const total = (item.price + (state.includeTravel ? item.travelFee || 0 : 0)) * state.selectedGuests;
       modalContent.innerHTML = `<div class="selected-trip"><div><strong>${safeText(item.title)}</strong><span>${safeText(dateText)} · ${safeText(item.duration)}</span></div><b>${money(item.price)}<small> / orang</small></b></div><div class="guest-row"><div><strong>Jumlah peserta</strong><small>Penamaan grup diperbarui otomatis</small></div><div class="stepper"><button type="button" id="guest-minus" aria-label="Kurangi peserta" ${state.selectedGuests <= 1 ? "disabled" : ""}>−</button><output>${state.selectedGuests}</output><button type="button" id="guest-plus" aria-label="Tambah peserta">+</button></div></div><div class="sumatag"><span>Nama perjalanan</span><strong>${groupLabel(state.selectedGuests)}</strong></div>${travelOption}<form id="booking-form"><div class="checkout-fields">${vehicleOption}<label>Nama pemesan<input name="name" required maxlength="80" placeholder="Nama lengkap"></label><label>Email untuk e-tiket<input name="email" type="email" required maxlength="120" placeholder="nama@email.com"></label><label>Nomor WhatsApp<input name="phone" type="tel" required maxlength="20" placeholder="08xxxxxxxxxx"></label></div><div class="total-row"><span>Total ${state.selectedGuests} orang</span><strong id="booking-total">${money(total)}</strong></div><button class="primary-button" type="submit">Buat pesanan</button><p class="demo-note">Harga dan pemesanan masih simulasi; pembayaran belum terhubung.</p></form>`;
       document.querySelector("#guest-minus").addEventListener("click", () => { state.selectedGuests = Math.max(1,state.selectedGuests-1); renderBooking(); });
@@ -380,7 +410,10 @@
     function renderTickets() {
       const orders = JSON.parse(localStorage.getItem("suma-orders") || "[]");
       if (!orders.length) return '<div class="empty-state"><h3>Belum ada tiket</h3><p>Tiket yang kamu pesan akan tersimpan di sini.</p></div>';
-      return orders.map(order => `<article class="ticket"><div class="ticket-top"><div><strong>${safeText(order.title)}</strong><span>${safeText(order.location)}</span></div><div class="ticket-code">${safeText(order.code)}<span>MENUNGGU PEMBAYARAN</span></div></div><div class="ticket-details"><div><small>Nama grup</small><strong>${safeText(order.group)}</strong></div><div><small>Tanggal</small><strong>${new Date(`${order.date}T00:00:00`).toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"})}</strong></div><div><small>Pemesan</small><strong>${safeText(order.name)}</strong></div>${order.vehicle ? `<div><small>Kendaraan</small><strong>${safeText(order.vehicle)}</strong></div>` : ""}<div><small>Peserta</small><strong>${order.guests} orang</strong></div><div><small>Travel tambahan</small><strong>${order.travelAdded ? `PP · ${money(order.travelFee)}` : "Tidak ditambahkan"}</strong></div><div><small>Total</small><strong>${money(order.total)}</strong></div></div></article>`).join("");
+      return orders.map(order => {
+        const cancelled = order.status === "cancelled";
+        return `<article class="ticket"><div class="ticket-top"><div><strong>${safeText(order.title)}</strong><span>${safeText(order.location)}</span></div><div class="ticket-code">${safeText(order.code)}<span>${cancelled ? "DIBATALKAN" : "MENUNGGU PEMBAYARAN"}</span></div></div><div class="ticket-details"><div><small>Nama grup</small><strong>${safeText(order.group)}</strong></div><div><small>Tanggal</small><strong>${new Date(`${order.date}T00:00:00`).toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"})}</strong></div><div><small>Pemesan</small><strong>${safeText(order.name)}</strong></div>${order.vehicle ? `<div><small>Kendaraan</small><strong>${safeText(order.vehicle)}</strong></div>` : ""}<div><small>Peserta</small><strong>${order.guests} orang</strong></div><div><small>Travel tambahan</small><strong>${order.travelAdded ? `PP · ${money(order.travelFee)}` : "Tidak ditambahkan"}</strong></div><div><small>Total</small><strong>${money(order.total)}</strong></div></div><div class="ticket-actions">${cancelled ? '<span class="ticket-cancelled">Tiket dibatalkan</span>' : `<button class="ticket-cancel" type="button" data-cancel-order="${safeText(order.code)}">Batalkan tiket</button>`}</div></article>`;
+      }).join("");
     }
     function openTickets() { openModal("Tiket saya", "Pesanan tersimpan di perangkat ini.", renderTickets()); }
     function openSupport() {
@@ -393,13 +426,25 @@
     let toastTimer;
     function showToast(message) { const toast = document.querySelector("#toast"); toast.textContent = message; toast.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove("show"),2200); }
     document.querySelectorAll(".search-tab").forEach(button => button.addEventListener("click", () => { state.mode = button.dataset.mode; document.querySelectorAll(".search-tab").forEach(tab => { const active = tab === button; tab.classList.toggle("active",active); tab.setAttribute("aria-selected",String(active)); }); renderTrips(); }));
-    document.querySelector("#search-form").addEventListener("submit", event => { event.preventDefault(); state.destination = document.querySelector("#destination").value; state.date = dateInput.value; state.travelers = Number(travelerSelect.value); state.chip = ""; renderChips(); renderTrips(); document.querySelector("#results-title").scrollIntoView({behavior:"smooth",block:"start"}); });
+    document.querySelector("#search-form").addEventListener("submit", event => { event.preventDefault(); state.departure = document.querySelector("#departure-city").value; state.arrival = document.querySelector("#arrival-city").value; state.date = dateInput.value; state.travelers = Number(travelerSelect.value); renderChips(); renderTrips(); document.querySelector("#results-title").scrollIntoView({behavior:"smooth",block:"start"}); });
     document.querySelector("#sort-select").addEventListener("change", event => { state.sort = event.target.value; renderTrips(); });
     document.querySelector("#favorites-toggle").addEventListener("click", () => { state.favoriteOnly = !state.favoriteOnly; renderTrips(); });
     travelerSelect.addEventListener("change", () => { state.travelers = Number(travelerSelect.value); });
     dateInput.addEventListener("change", () => { state.date = dateInput.value; });
     document.querySelector("#support-button").addEventListener("click",openSupport);
     document.querySelector("#tickets-nav").addEventListener("click", event => { event.preventDefault(); openTickets(); });
+    modalContent.addEventListener("click", event => {
+      const cancelButton = event.target.closest("[data-cancel-order]");
+      if (!cancelButton || !window.confirm("Yakin ingin membatalkan tiket ini?")) return;
+      const orders = JSON.parse(localStorage.getItem("suma-orders") || "[]");
+      const order = orders.find(item => item.code === cancelButton.dataset.cancelOrder);
+      if (!order || order.status === "cancelled") return;
+      order.status = "cancelled";
+      order.cancelledAt = new Date().toISOString();
+      localStorage.setItem("suma-orders",JSON.stringify(orders));
+      modalContent.innerHTML = renderTickets();
+      showToast("Tiket berhasil dibatalkan");
+    });
     document.querySelector("#close-modal").addEventListener("click",closeModal);
     modalBackdrop.addEventListener("click",event => { if (event.target === modalBackdrop) closeModal(); });
     document.addEventListener("keydown",event => {
@@ -412,6 +457,15 @@
       if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
     });
+    const heroSlides = [...document.querySelectorAll(".hero-slide")];
+    if (heroSlides.length > 1 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      let activeHeroSlide = 0;
+      window.setInterval(() => {
+        heroSlides[activeHeroSlide].classList.remove("active");
+        activeHeroSlide = (activeHeroSlide + 1) % heroSlides.length;
+        heroSlides[activeHeroSlide].classList.add("active");
+      }, 5000);
+    }
     const today = new Date();
     dateInput.min = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0,10);
     dateInput.value = dateInput.min;
