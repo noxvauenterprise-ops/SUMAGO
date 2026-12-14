@@ -161,6 +161,20 @@
     .ticket-cancel { border:1px solid #e7b5b4; border-radius:6px; padding:8px 11px; background:#fff; color:var(--red-dark); font-size:11px; font-weight:700; cursor:pointer; }
     .ticket-cancel:hover { background:var(--red-soft); }
     .ticket-cancelled { padding:8px 0; color:var(--muted); font-size:11px; }
+    .cancel-confirmation { padding:5px 2px 2px; }
+    .cancel-confirmation-icon { width:42px; height:42px; display:grid; place-items:center; border-radius:50%; background:var(--red-soft); color:var(--red); }
+    .cancel-confirmation-icon svg { width:21px; height:21px; }
+    .cancel-confirmation h3 { margin:15px 0 6px; font:800 18px/1.3 "Manrope",sans-serif; }
+    .cancel-confirmation > p { margin:0; color:var(--muted); font-size:13px; line-height:1.55; }
+    .cancel-confirm-trip { margin-top:17px; padding:13px; border:1px solid var(--line); border-radius:7px; }
+    .cancel-confirm-trip strong { display:block; font-size:13px; }
+    .cancel-confirm-trip span { display:block; margin-top:4px; color:var(--muted); font-size:11px; }
+    .cancel-confirm-actions { display:flex; justify-content:flex-end; gap:9px; margin-top:20px; }
+    .cancel-keep, .cancel-proceed { border-radius:6px; padding:10px 13px; font-size:12px; font-weight:700; cursor:pointer; }
+    .cancel-keep { border:1px solid var(--line); background:#fff; }
+    .cancel-keep:hover { background:#f6f7f2; }
+    .cancel-proceed { border:1px solid var(--red); background:var(--red); color:#fff; }
+    .cancel-proceed:hover { border-color:var(--red-dark); background:var(--red-dark); }
     .faq-list { display:grid; gap:8px; }
     .faq-item { border:1px solid var(--line); border-radius:7px; overflow:hidden; }
     .faq-question { width:100%; padding:13px; display:flex; justify-content:space-between; text-align:left; border:0; background:#fff; font-weight:700; font-size:12px; cursor:pointer; }
@@ -364,6 +378,7 @@
     function closeModal() {
       modalBackdrop.classList.remove("open");
       document.body.style.overflow = "";
+      pendingCancelOrderCode = null;
       if (modalReturnFocus?.isConnected) modalReturnFocus.focus();
       modalReturnFocus = null;
     }
@@ -415,7 +430,25 @@
         return `<article class="ticket"><div class="ticket-top"><div><strong>${safeText(order.title)}</strong><span>${safeText(order.location)}</span></div><div class="ticket-code">${safeText(order.code)}<span>${cancelled ? "DIBATALKAN" : "MENUNGGU PEMBAYARAN"}</span></div></div><div class="ticket-details"><div><small>Nama grup</small><strong>${safeText(order.group)}</strong></div><div><small>Tanggal</small><strong>${new Date(`${order.date}T00:00:00`).toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"})}</strong></div><div><small>Pemesan</small><strong>${safeText(order.name)}</strong></div>${order.vehicle ? `<div><small>Kendaraan</small><strong>${safeText(order.vehicle)}</strong></div>` : ""}<div><small>Peserta</small><strong>${order.guests} orang</strong></div><div><small>Travel tambahan</small><strong>${order.travelAdded ? `PP · ${money(order.travelFee)}` : "Tidak ditambahkan"}</strong></div><div><small>Total</small><strong>${money(order.total)}</strong></div></div><div class="ticket-actions">${cancelled ? '<span class="ticket-cancelled">Tiket dibatalkan</span>' : `<button class="ticket-cancel" type="button" data-cancel-order="${safeText(order.code)}">Batalkan tiket</button>`}</div></article>`;
       }).join("");
     }
-    function openTickets() { openModal("Tiket saya", "Pesanan tersimpan di perangkat ini.", renderTickets()); }
+    function openTickets() { pendingCancelOrderCode = null; openModal("Tiket saya", "Pesanan tersimpan di perangkat ini.", renderTickets()); }
+    let pendingCancelOrderCode = null;
+    function showCancelConfirmation(code) {
+      const order = JSON.parse(localStorage.getItem("suma-orders") || "[]").find(item => item.code === code);
+      if (!order || order.status === "cancelled") return;
+      pendingCancelOrderCode = code;
+      document.querySelector("#modal-title").textContent = "Konfirmasi pembatalan";
+      document.querySelector("#modal-subtitle").textContent = "Periksa kembali tiket yang akan dibatalkan.";
+      modalContent.innerHTML = `<div class="cancel-confirmation"><span class="cancel-confirmation-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 2.6 17.2a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4m0 4h.01"/></svg></span><h3>Batalkan tiket ini?</h3><p>Tiket akan ditandai sebagai dibatalkan dan tidak bisa dipulihkan dari halaman ini.</p><div class="cancel-confirm-trip"><strong>${safeText(order.title)}</strong><span>${safeText(order.code)} · ${safeText(order.location)}</span></div><div class="cancel-confirm-actions"><button class="cancel-keep" type="button" data-keep-ticket>Jangan dulu</button><button class="cancel-proceed" type="button" data-confirm-cancel>Ya, batalkan tiket</button></div></div>`;
+      modalContent.querySelector("[data-keep-ticket]").focus();
+    }
+    function returnToTickets() {
+      const code = pendingCancelOrderCode;
+      pendingCancelOrderCode = null;
+      document.querySelector("#modal-title").textContent = "Tiket saya";
+      document.querySelector("#modal-subtitle").textContent = "Pesanan tersimpan di perangkat ini.";
+      modalContent.innerHTML = renderTickets();
+      if (code) modalContent.querySelector(`[data-cancel-order="${CSS.escape(code)}"]`)?.focus();
+    }
     function openSupport() {
       const number = SUPPORT_WHATSAPP.replace(/\D/g,"");
       const whatsapp = number ? `<button class="wa-link" id="wa-contact" type="button">Chat WhatsApp</button>` : `<button class="wa-link" type="button" disabled>Nomor belum tersedia</button>`;
@@ -434,22 +467,37 @@
     document.querySelector("#support-button").addEventListener("click",openSupport);
     document.querySelector("#tickets-nav").addEventListener("click", event => { event.preventDefault(); openTickets(); });
     modalContent.addEventListener("click", event => {
-      const cancelButton = event.target.closest("[data-cancel-order]");
-      if (!cancelButton || !window.confirm("Yakin ingin membatalkan tiket ini?")) return;
-      const orders = JSON.parse(localStorage.getItem("suma-orders") || "[]");
-      const order = orders.find(item => item.code === cancelButton.dataset.cancelOrder);
-      if (!order || order.status === "cancelled") return;
-      order.status = "cancelled";
-      order.cancelledAt = new Date().toISOString();
-      localStorage.setItem("suma-orders",JSON.stringify(orders));
-      modalContent.innerHTML = renderTickets();
-      showToast("Tiket berhasil dibatalkan");
+      if (event.target.closest("[data-cancel-order]")) {
+        showCancelConfirmation(event.target.closest("[data-cancel-order]").dataset.cancelOrder);
+        return;
+      }
+      if (event.target.closest("[data-keep-ticket]")) {
+        returnToTickets();
+        return;
+      }
+      if (event.target.closest("[data-confirm-cancel]") && pendingCancelOrderCode) {
+        const orders = JSON.parse(localStorage.getItem("suma-orders") || "[]");
+        const order = orders.find(item => item.code === pendingCancelOrderCode);
+        if (!order || order.status === "cancelled") {
+          returnToTickets();
+          return;
+        }
+        order.status = "cancelled";
+        order.cancelledAt = new Date().toISOString();
+        localStorage.setItem("suma-orders",JSON.stringify(orders));
+        pendingCancelOrderCode = null;
+        document.querySelector("#modal-title").textContent = "Tiket saya";
+        document.querySelector("#modal-subtitle").textContent = "Pesanan tersimpan di perangkat ini.";
+        modalContent.innerHTML = renderTickets();
+        showToast("Tiket berhasil dibatalkan");
+        return;
+      }
     });
     document.querySelector("#close-modal").addEventListener("click",closeModal);
     modalBackdrop.addEventListener("click",event => { if (event.target === modalBackdrop) closeModal(); });
     document.addEventListener("keydown",event => {
       if (!modalBackdrop.classList.contains("open")) return;
-      if (event.key === "Escape") { closeModal(); return; }
+      if (event.key === "Escape") { if (pendingCancelOrderCode) returnToTickets(); else closeModal(); return; }
       if (event.key !== "Tab") return;
       const focusable = [...modalBackdrop.querySelectorAll('button:not([disabled]), input:not([disabled]), select:not([disabled]), [href], [tabindex]:not([tabindex="-1"])')];
       const first = focusable[0];
